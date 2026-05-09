@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beauty by Jana | Permanentní make-up Praha 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose:    #c9856a;
+    --gold:    #d4a96a;
+    --blush:   #f2ddd3;
+    --cream:   #faf6f2;
+    --dark:    #1a1410;
+    --mid:     #3d2e24;
+    --muted:   #8a7060;
+    --white:   #ffffff;
+    --grad1:   linear-gradient(135deg,#c9856a 0%,#d4a96a 50%,#e8c49a 100%);
+    --grad2:   linear-gradient(160deg,#1a1410 0%,#3d2e24 60%,#5a3d2b 100%);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;cursor:none}
+
+  /* === CUSTOM CURSOR === */
+  #cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--rose);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s,background .2s;mix-blend-mode:multiply}
+  #cursor-ring{position:fixed;width:36px;height:36px;border-radius:50%;border:1px solid var(--rose);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,opacity .3s;opacity:.6}
+  body:hover #cursor{opacity:1}
+
+  /* === LOADER === */
+  #loader{position:fixed;inset:0;z-index:10000;background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:opacity .8s .2s,visibility .8s .2s}
+  #loader.hide{opacity:0;visibility:hidden}
+  .loader-logo{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,8vw,6rem);font-weight:300;color:var(--white);letter-spacing:.2em;overflow:hidden}
+  .loader-logo span{display:inline-block;transform:translateY(110%);animation:slideUp .8s cubic-bezier(.16,1,.3,1) forwards}
+  .loader-logo span:nth-child(1){animation-delay:.1s}
+  .loader-logo span:nth-child(2){animation-delay:.18s}
+  .loader-logo span:nth-child(3){animation-delay:.26s}
+  .loader-logo span:nth-child(4){animation-delay:.34s}
+  .loader-logo span:nth-child(5){animation-delay:.42s}
+  .loader-logo span:nth-child(6){animation-delay:.5s}
+  .loader-logo span:nth-child(7){animation-delay:.58s}
+  .loader-logo span:nth-child(8){animation-delay:.66s}
+  .loader-logo span:nth-child(9){animation-delay:.74s}
+  .loader-logo span:nth-child(10){animation-delay:.82s}
+  .loader-logo span:nth-child(11){animation-delay:.9s}
+  .loader-sub{font-family:'Jost',sans-serif;font-size:.75rem;letter-spacing:.5em;color:var(--gold);text-transform:uppercase;opacity:0;animation:fadeIn .6s 1.2s forwards}
+  .loader-bar{width:200px;height:1px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+  .loader-bar::after{content:'';position:absolute;inset:0;background:var(--grad1);transform:translateX(-100%);animation:barFill 1.6s .4s cubic-bezier(.4,0,.2,1) forwards}
+  @keyframes slideUp{to{transform:translateY(0)}}
+  @keyframes fadeIn{to{opacity:1}}
+  @keyframes barFill{to{transform:translateX(0)}}
+
+  /* === NAV === */
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.2rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:background .4s,padding .4s,backdrop-filter .4s}
+  nav.scrolled{background:rgba(250,246,242,.92);backdrop-filter:blur(12px);padding:.8rem 3rem;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:.15em;color:var(--white);transition:color .4s;text-decoration:none}
+  nav.scrolled .nav-logo{color:var(--dark)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.8);text-decoration:none;transition:color .3s;position:relative}
+  .nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+  .nav-links a:hover::after{width:100%}
+  nav.scrolled .nav-links a{color:var(--muted)}
+  nav.scrolled .nav-links a:hover{color:var(--rose)}
+  .lang-switcher{display:flex;gap:.5rem;align-items:center}
+  .lang-btn{font-size:.65rem;letter-spacing:.1em;padding:.3rem .5rem;border:1px solid rgba(255,255,255,.3);background:none;color:rgba(255,255,255,.7);cursor:pointer;transition:all .3s;border-radius:2px;font-family:'Jost',sans-serif}
+  .lang-btn.active,.lang-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+  nav.scrolled .lang-btn{border-color:rgba(0,0,0,.15);color:var(--muted)}
+  nav.scrolled .lang-btn.active,nav.scrolled .lang-btn:hover{background:var(--gold);color:var(--dark)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem}
+  .burger span{display:block;width:24px;height:1.5px;background:var(--white);transition:all .3s}
+  nav.scrolled .burger span{background:var(--dark)}
+  .mobile-menu{display:none;position:fixed;inset:0;background:var(--dark);z-index:900;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;transition:opacity .4s}
+  .mobile-menu.open{opacity:1}
+  .mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--white);text-decoration:none;letter-spacing:.1em}
+  .mobile-lang{display:flex;gap:1rem;margin-top:2rem}
+  .mobile-lang .lang-btn{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.7)}
+
+  /* === HERO === */
+  #hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:var(--grad2)}
+  .hero-particles{position:absolute;inset:0;pointer-events:none}
+  .particle{position:absolute;border-radius:50%;background:var(--rose);opacity:0;animation:float var(--dur,8s) var(--del,0s) infinite ease-in-out}
+  @keyframes float{0%,100%{transform:translateY(0) scale(1);opacity:0}10%{opacity:.4}50%{transform:translateY(-60px) scale(1.2);opacity:.15}90%{opacity:.4}}
+  .hero-circles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .hero-circles .c{position:absolute;border-radius:50%;border:1px solid rgba(201,133,106,.15);animation:rotateSlow var(--rd,30s) linear infinite}
+  .hero-circles .c:nth-child(1){width:80vmin;height:80vmin;top:50%;left:50%;transform:translate(-50%,-50%);--rd:40s}
+  .hero-circles .c:nth-child(2){width:60vmin;height:60vmin;top:50%;left:50%;transform:translate(-50%,-50%);--rd:28s;animation-direction:reverse}
+  .hero-circles .c:nth-child(3){width:100vmin;height:100vmin;top:50%;left:50%;transform:translate(-50%,-50%);--rd:60s}
+  @keyframes rotateSlow{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .hero-content{position:relative;z-index:1;text-align:center;padding:2rem}
+  .hero-eyebrow{font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;opacity:0;animation:heroFadeUp .8s 1.8s forwards}
+  .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,10vw,8.5rem);font-weight:300;color:var(--white);line-height:.95;letter-spacing:-.01em;margin-bottom:1.5rem}
+  .hero-title .line{overflow:hidden;display:block}
+  .hero-title .word{display:inline-block;transform:translateY(110%);animation:slideUp .9s cubic-bezier(.16,1,.3,1) forwards}
+  .hero-title .w1{animation-delay:1.8s}
+  .hero-title .w2{animation-delay:1.95s;font-style:italic;color:var(--gold)}
+  .hero-title .w3{animation-delay:2.1s}
+  .hero-sub{font-size:clamp(.85rem,2vw,1rem);color:rgba(255,255,255,.55);letter-spacing:.08em;margin-bottom:3rem;max-width:420px;margin-left:auto;margin-right:auto;opacity:0;animation:heroFadeUp .8s 2.4s forwards;line-height:1.6}
+  .hero-cta{display:inline-flex;align-items:center;gap:.8rem;padding:.9rem 2.2rem;background:var(--grad1);color:var(--dark);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;text-decoration:none;border-radius:50px;font-weight:500;opacity:0;animation:heroFadeUp .8s 2.6s forwards;transition:transform .3s,box-shadow .3s}
+  .hero-cta:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(201,133,106,.4)}
+  .hero-scroll{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;animation:heroFadeUp .8s 3s forwards}
+  .hero-scroll span{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+  .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(201,133,106,.8),transparent);animation:scrollPulse 2s 3s infinite}
+  @keyframes heroFadeUp{to{opacity:1;transform:translateY(0)}}
+  @keyframes scrollPulse{0%,100%{transform:scaleY(1);opacity:.6}50%{transform:scaleY(1.3);opacity:1}}
+
+  /* === SECTIONS COMMON === */
+  section{padding:clamp(5rem,10vw,10rem) clamp(1.5rem,5vw,5rem)}
+  .section-label{font-size:.65rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:300;line-height:1.1;margin-bottom:1.5rem}
+  .section-body{font-size:.9rem;line-height:1.9;color:var(--muted);max-width:520px}
+
+  /* === ABOUT === */
+  #about{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+  .about-visual{position:relative}
+  .about-img-frame{width:100%;aspect-ratio:3/4;background:var(--blush);border-radius:40% 60% 55% 45%/50% 45% 55% 50%;overflow:hidden;position:relative;animation:morphBlob 8s ease-in-out infinite alternate}
+  @keyframes morphBlob{to{border-radius:55% 45% 45% 55%/45% 60% 40% 55%}}
+  .about-img-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:5rem;color:var(--rose);opacity:.3;font-style:italic}
+  .about-badge{position:absolute;bottom:2rem;right:-2rem;width:110px;height:110px;border-radius:50%;background:var(--grad1);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:spin 20s linear infinite;box-shadow:0 10px 30px rgba(201,133,106,.3)}
+  .about-badge-inner{font-size:1.8rem;font-family:'Cormorant Garamond',serif;color:var(--white);font-weight:300;line-height:1}
+  .about-badge-label{font-size:.5rem;letter-spacing:.2em;color:rgba(255,255,255,.8);text-transform:uppercase}
+  .about-stat-row{display:flex;gap:3rem;margin-top:3rem}
+  .about-stat{text-align:center}
+  .about-stat-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--rose);line-height:1}
+  .about-stat-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+
+  /* === ADVANTAGES === */
+  #advantages{background:var(--dark);position:relative;overflow:hidden}
+  #advantages::before{content:'';position:absolute;top:-50%;right:-20%;width:80%;height:200%;background:radial-gradient(ellipse,rgba(201,133,106,.06) 0%,transparent 70%);pointer-events:none}
+  .advantages-header{text-align:center;margin-bottom:5rem}
+  .advantages-header .section-title{color:var(--white)}
+  .advantages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+  .adv-card{padding:2.5rem;border:1px solid rgba(201,133,106,.15);border-radius:12px;position:relative;overflow:hidden;transition:transform .4s,border-color .4s,box-shadow .4s;cursor:default}
+  .adv-card::before{content:'';position:absolute;inset:0;background:var(--grad1);opacity:0;transition:opacity .4s}
+  .adv-card:hover{transform:translateY(-8px);border-color:rgba(201,133,106,.6);box-shadow:0 30px 60px rgba(0,0,0,.3)}
+  .adv-card:hover::before{opacity:.08}
+  .adv-num{font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;color:rgba(201,133,106,.12);position:absolute;top:1rem;right:1.5rem;line-height:1;transition:color .4s}
+  .adv-card:hover .adv-num{color:rgba(201,133,106,.25)}
+  .adv-icon{font-size:2rem;margin-bottom:1.5rem;position:relative;z-index:1}
+  .adv-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--white);margin-bottom:.8rem;position:relative;z-index:1}
+  .adv-text{font-size:.82rem;color:rgba(255,255,255,.4);line-height:1.8;position:relative;z-index:1}
+  .adv-card:hover .adv-text{color:rgba(255,255,255,.6)}
+
+  /* === SERVICES === */
+  #services{background:var(--cream)}
+  .services-header{margin-bottom:4rem}
+  .services-tabs{display:flex;gap:.5rem;margin-bottom:3rem;flex-wrap:wrap}
+  .srv-tab{padding:.5rem 1.2rem;border:1px solid rgba(201,133,106,.3);border-radius:50px;background:none;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .3s;font-family:'Jost',sans-serif}
+  .srv-tab.active,.srv-tab:hover{background:var(--rose);border-color:var(--rose);color:var(--white)}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+  .srv-card{background:var(--white);border-radius:16px;overflow:hidden;transition:transform .4s,box-shadow .4s;position:relative;display:none}
+  .srv-card.visible{display:block}
+  .srv-card:hover{transform:translateY(-6px);box-shadow:0 25px 50px rgba(0,0,0,.1)}
+  .srv-card-top{height:180px;background:var(--blush);display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;overflow:hidden}
+  .srv-card-top::after{content:'';position:absolute;inset:0;background:var(--grad1);opacity:0;transition:opacity .4s}
+  .srv-card:hover .srv-card-top::after{opacity:.15}
+  .srv-card-body{padding:1.8rem}
+  .srv-card-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:.5rem;color:var(--dark)}
+  .srv-card-desc{font-size:.8rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem}
+  .srv-card-price{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--rose);font-weight:300}
+  .srv-card-price small{font-size:.7rem;letter-spacing:.1em;color:var(--muted);font-family:'Jost',sans-serif;font-weight:400}
+  .srv-badge{position:absolute;top:1rem;right:1rem;background:var(--grad1);color:var(--dark);font-size:.6rem;letter-spacing:.1em;padding:.3rem .7rem;border-radius:50px;text-transform:uppercase;font-weight:500;z-index:1}
+
+  /* === GALLERY/PORTFOLIO === */
+  #portfolio{background:var(--mid);padding:clamp(5rem,10vw,10rem) 0}
+  .portfolio-header{text-align:center;padding:0 2rem;margin-bottom:4rem}
+  .portfolio-header .section-title{color:var(--white)}
+  .portfolio-track{display:flex;gap:1.5rem;overflow-x:auto;padding:0 clamp(1.5rem,5vw,5rem) 2rem;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .portfolio-track::-webkit-scrollbar{display:none}
+  .portfolio-item{min-width:280px;height:400px;border-radius:20px;background:var(--blush);overflow:hidden;position:relative;flex-shrink:0;scroll-snap-align:start;cursor:pointer;transition:transform .3s}
+  .portfolio-item:hover{transform:scale(1.02)}
+  .portfolio-item-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.15;transition:opacity .4s}
+  .portfolio-item:hover .portfolio-item-bg{opacity:.25}
+  .portfolio-item-overlay{position:absolute;bottom:0;left:0;right:0;padding:2rem;background:linear-gradient(to top,rgba(26,20,16,.9),transparent);transform:translateY(30%);transition:transform .4s;opacity:0}
+  .portfolio-item:hover .portfolio-item-overlay{transform:translateY(0);opacity:1}
+  .portfolio-item-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--white);margin-bottom:.3rem}
+  .portfolio-item-sub{font-size:.7rem;color:var(--gold);letter-spacing:.1em}
+
+  /* === REVIEWS === */
+  #reviews{background:var(--cream)}
+  .reviews-header{text-align:center;margin-bottom:4rem}
+  .reviews-stars{display:flex;justify-content:center;gap:.3rem;margin-bottom:.5rem}
+  .star{color:var(--gold);font-size:1.2rem}
+  .reviews-rating{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--dark);font-weight:300}
+  .reviews-count{font-size:.75rem;color:var(--muted);letter-spacing:.15em}
+  .reviews-slider{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+  .rev-card{background:var(--white);border-radius:16px;padding:2rem;transition:transform .3s,box-shadow .3s}
+  .rev-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.08)}
+  .rev-quote{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--gold);line-height:.5;margin-bottom:1rem}
+  .rev-text{font-size:.85rem;color:var(--mid);line-height:1.8;margin-bottom:1.5rem;font-style:italic}
+  .rev-author{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rose)}
+  .rev-stars{display:flex;gap:.2rem;margin-top:.4rem}
+  .rev-stars .star{font-size:.8rem}
+
+  /* === CONTACT / MAP === */
+  #contact{background:var(--dark);display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:70vh}
+  .contact-info{padding:clamp(3rem,8vw,8rem) clamp(2rem,5vw,6rem);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+  .contact-info .section-title{color:var(--white)}
+  .contact-details{margin-top:3rem;display:flex;flex-direction:column;gap:1.8rem}
+  .contact-item{display:flex;align-items:flex-start;gap:1.2rem}
+  .contact-icon{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,133,106,.3);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;transition:background .3s,border-color .3s}
+  .contact-item:hover .contact-icon{background:var(--rose);border-color:var(--rose)}
+  .contact-label{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+  .contact-value{font-size:.92rem;color:rgba(255,255,255,.75);line-height:1.5}
+  .contact-value a{color:inherit;text-decoration:none;transition:color .3s}
+  .contact-value a:hover{color:var(--gold)}
+  .contact-hours{margin-top:3rem;padding:1.5rem;border:1px solid rgba(201,133,106,.15);border-radius:12px;background:rgba(255,255,255,.03)}
+  .contact-hours-title{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+  .hours-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.82rem;color:rgba(255,255,255,.6)}
+  .hours-row:last-child{border-bottom:none}
+  .hours-row.today{color:var(--gold)}
+  .map-container{position:relative;overflow:hidden}
+  .map-container iframe{width:100%;height:100%;min-height:500px;border:none;filter:grayscale(30%) contrast(1.1) saturate(.9);transition:filter .4s}
+  .map-container:hover iframe{filter:grayscale(0%) contrast(1) saturate(1)}
+  .map-overlay{position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(to top,var(--dark),transparent);pointer-events:none}
+
+  /* === FOOTER === */
+  footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.05);padding:3rem clamp(2rem,5vw,6rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:gap}
+  .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--white);letter-spacing:.15em;font-weight:300;opacity:.6}
+  .footer-copy{font-size:.7rem;letter-spacing:.1em;color:rgba(255,255,255,.3)}
+  .footer-social{display:flex;gap:1rem}
+  .footer-social a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);text-decoration:none;font-size:.8rem;transition:all .3s}
+  .footer-social a:hover{background:var(--rose);border-color:var(--rose);color:var(--white)}
+
+  /* === CTA STRIP === */
+  .cta-strip{background:var(--grad1);padding:4rem clamp(2rem,5vw,5rem);text-align:center}
+  .cta-strip h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:300;color:var(--dark);margin-bottom:1.5rem}
+  .cta-strip p{font-size:.9rem;color:rgba(26,20,16,.7);margin-bottom:2.5rem}
+  .cta-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 2.5rem;background:var(--dark);color:var(--white);text-decoration:none;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;border-radius:50px;transition:transform .3s,box-shadow .3s}
+  .cta-btn:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(26,20,16,.3)}
+
+  /* === SCROLL ANIMATIONS === */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  .reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .8s,transform .8s}
+  .reveal-left.visible{opacity:1;transform:translateX(0)}
+  .reveal-right{opacity:0;transform:translateX(40px);transition:opacity .8s,transform .8s}
+  .reveal-right.visible{opacity:1;transform:translateX(0)}
+
+  /* === RESPONSIVE === */
+  @media(max-width:900px){
+    nav{padding:1rem 1.5rem}
+    nav.scrolled{padding:.7rem 1.5rem}
+    .nav-links{display:none}
+    .burger{display:flex}
+    #about{grid-template-columns:1fr;gap:3rem}
+    .about-visual{max-width:300px;margin:0 auto}
+    .about-badge{right:.5rem;bottom:1rem}
+    #contact{grid-template-columns:1fr}
+    .map-container iframe{min-height:350px}
+    footer{flex-direction:column;gap:1.5rem;text-align:center}
+  }
+  @media(max-width:600px){
+    .hero-title{font-size:clamp(3rem,14vw,5rem)}
+    .about-stat-row{gap:1.5rem}
+    .services-tabs{gap:.3rem}
+    .portfolio-item{min-width:240px;height:320px}
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">
+    <span>B</span><span>e</span><span>a</span><span>u</span><span>t</span><span>y</span><span>&nbsp;</span><span>b</span><span>y</span><span>&nbsp;</span><span>J</span><span>a</span><span>n</span><span>a</span>
+  </div>
+  <div class="loader-bar"></div>
+  <div class="loader-sub" data-i18n="loader-sub">Permanentní make-up · Praha 7</div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" data-i18n="nav-about">O nás</a>
+  <a href="#advantages" data-i18n="nav-adv">Výhody</a>
+  <a href="#services" data-i18n="nav-srv">Služby</a>
+  <a href="#reviews" data-i18n="nav-rev">Recenze</a>
+  <a href="#contact" data-i18n="nav-contact">Kontakt</a>
+  <div class="mobile-lang">
+    <button class="lang-btn active" onclick="setLang('cs')">CS</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Beauty by Jana</a>
+  <ul class="nav-links">
+    <li><a href="#about" data-i18n="nav-about">O nás</a></li>
+    <li><a href="#advantages" data-i18n="nav-adv">Výhody</a></li>
+    <li><a href="#services" data-i18n="nav-srv">Služby</a></li>
+    <li><a href="#reviews" data-i18n="nav-rev">Recenze</a></li>
+    <li><a href="#contact" data-i18n="nav-contact">Kontakt</a></li>
+  </ul>
+  <div class="lang-switcher" id="langSwitcher">
+    <button class="lang-btn active" onclick="setLang('cs')">CS</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+  </div>
+  <div class="burger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-circles">
+    <div class="c"></div><div class="c"></div><div class="c"></div>
+  </div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-i18n="hero-eyebrow">Permanentní make-up · Praha 7 Holešovice</div>
+    <h1 class="hero-title">
+      <span class="line"><span class="word w1" data-i18n="hero-w1">Krása,</span></span>
+      <span class="line"><span class="word w2" data-i18n="hero-w2">která zůstává</span></span>
+      <span class="line"><span class="word w3" data-i18n="hero-w3">každý den</span></span>
+    </h1>
+    <p class="hero-sub" data-i18n="hero-sub">Profesionální permanentní make-up obočí, linek a rtů v srdci Prahy 7</p>
+    <a href="#services" class="hero-cta" data-i18n="hero-cta">Zobrazit služby ↓</a>
+  </div>
+  <div class="hero-scroll">
+    <span data-i18n="scroll">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal-left">
+    <div class="about-img-frame">
+      <div class="about-img-inner">✦</div>
+    </div>
+    <div class="about-badge">
+      <div class="about-badge-inner">5★</div>
+      <div class="about-badge-label" data-i18n="badge">Google</div>
+    </div>
+    <div class="about-stat-row">
+      <div class="about-stat"><div class="about-stat-num">26+</div><div class="about-stat-label" data-i18n="stat-reviews">Recenzí</div></div>
+      <div class="about-stat"><div class="about-stat-num">5.0</div><div class="about-stat-label" data-i18n="stat-rating">Hodnocení</div></div>
+      <div class="about-stat"><div class="about-stat-num">Praha</div><div class="about-stat-label" data-i18n="stat-loc">Holešovice</div></div>
+    </div>
+  </div>
+  <div class="about-text reveal-right">
+    <div class="section-label" data-i18n="about-label">O salonu</div>
+    <h2 class="section-title" data-i18n="about-title">Váš osobní salon krásy</h2>
+    <p class="section-body" data-i18n="about-body">Jana je certifikovaná specialistka na permanentní make-up sídlící v Praze 7 – Holešovicích. Specializuje se na prachová obočí, oční linky a kontury rtů. Každý klient odchází s přirozeným, individuálním výsledkem a pocitem absolutní spokojenosti.</p>
+    <br>
+    <p class="section-body" data-i18n="about-body2">Salon se nachází na adrese Šmeralova 15, v klidné části Holešovic, snadno dostupný MHD. Jana vás uvítá v příjemném, čistém a profesionálním prostředí.</p>
+    <br>
+    <a href="#contact" class="hero-cta" style="display:inline-flex;opacity:1;animation:none;margin-top:1rem" data-i18n="about-btn">Objednat se →</a>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <div class="advantages-header reveal">
+    <div class="section-label" data-i18n="adv-label">Proč Beauty by Jana</div>
+    <h2 class="section-title" data-i18n="adv-title">Naše výhody</h2>
+  </div>
+  <div class="advantages-grid">
+    <div class="adv-card reveal" style="transition-delay:.1s">
+      <div class="adv-num">01</div>
+      <div class="adv-icon">💎</div>
+      <div class="adv-title" data-i18n="adv1-title">Prémiová kvalita</div>
+      <div class="adv-text" data-i18n="adv1-text">Používáme pouze certifikované pigmenty a profesionální vybavení. Výsledky jsou trvanlivé a bezpečné.</div>
+    </div>
+    <div class="adv-card reveal" style="transition-delay:.2s">
+      <div class="adv-num">02</div>
+      <div class="adv-icon">🎨</div>
+      <div class="adv-title" data-i18n="adv2-title">Individuální přístup</div>
+      <div class="adv-text" data-i18n="adv2-text">Každý tvar obočí je navržen speciálně pro váš obličej. Žádné šablony – jen váš osobní styl.</div>
+    </div>
+    <div class="adv-card reveal" style="transition-delay:.3s">
+      <div class="adv-num">03</div>
+      <div class="adv-icon">✨</div>
+      <div class="adv-title" data-i18n="adv3-title">Přirozený výsledek</div>
+      <div class="adv-text" data-i18n="adv3-text">Technika prachových obočí vytváří jemný, přirozený efekt, který vypadá jako váš vlastní make-up.</div>
+    </div>
+    <div class="adv-card reveal" style="transition-delay:.4s">
+      <div class="adv-num">04</div>
+      <div class="adv-icon">🌿</div>
+      <div class="adv-title" data-i18n="adv4-title">Bezpečnost & hygiena</div>
+      <div class="adv-text" data-i18n="adv4-text">Sterilní prostředí, jednorázové pomůcky a přísné hygienické normy jsou naší absolutní prioritou.</div>
+    </div>
+    <div class="adv-card reveal" style="transition-delay:.5s">
+      <div class="adv-num">05</div>
+      <div class="adv-icon">⏱️</div>
+      <div class="adv-title" data-i18n="adv5-title">Ušetříte čas</div>
+      <div class="adv-text" data-i18n="adv5-text">Každé ráno ušetříte 20–30 minut líčení. Probuďte se krásná bez jediného tahu štětcem.</div>
+    </div>
+    <div class="adv-card reveal" style="transition-delay:.6s">
+      <div class="adv-num">06</div>
+      <div class="adv-icon">💬</div>
+      <div class="adv-title" data-i18n="adv6-title">Konzultace zdarma</div>
+      <div class="adv-text" data-i18n="adv6-text">Před každým zákrokem provedeme bezplatnou konzultaci, kde společně navrhujeme tvar a barvu.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-label" data-i18n="srv-label">Nabídka</div>
+    <h2 class="section-title" data-i18n="srv-title">Naše služby</h2>
+  </div>
+  <div class="services-tabs">
+    <button class="srv-tab active" onclick="filterServices('all')" data-i18n="srv-all">Vše</button>
+    <button class="srv-tab" onclick="filterServices('eyebrows')" data-i18n="srv-eyebrows">Obočí</button>
+    <button class="srv-tab" onclick="filterServices('eyes')" data-i18n="srv-eyes">Oči</button>
+    <button class="srv-tab" onclick="filterServices('lips')" data-i18n="srv-lips">Rty</button>
+    <button class="srv-tab" onclick="filterServices('correction')" data-i18n="srv-correction">Korekce</button>
+  </div>
+  <div class="services-grid" id="servicesGrid">
+    <div class="srv-card visible reveal" data-cat="eyebrows">
+      <div class="srv-card-top">👁️‍🗨️</div>
+      <div class="srv-card-body">
+        <div class="srv-badge" data-i18n="popular">Oblíbené</div>
+        <div class="srv-card-title" data-i18n="srv1-name">Prachová obočí</div>
+        <div class="srv-card-desc" data-i18n="srv1-desc">Jemný prachový efekt pro přirozený, definovaný tvar obočí. Výsledek vydrží 1–3 roky.</div>
+        <div class="srv-card-price" data-i18n="srv1-price">od 4 500 Kč <small>/ zákrok</small></div>
+      </div>
+    </div>
+    <div class="srv-card visible reveal" data-cat="eyebrows" style="transition-delay:.1s">
+      <div class="srv-card-top">✏️</div>
+      <div class="srv-card-body">
+        <div class="srv-card-title" data-i18n="srv2-name">Obočí – Microblading</div>
+        <div class="srv-card-desc" data-i18n="srv2-desc">Technologie vlásků pro maximálně přirozený vzhled. Ideální pro řídké obočí.</div>
+        <div class="srv-card-price" data-i18n="srv2-price">od 4 000 Kč <small>/ zákrok</small></div>
+      </div>
+    </div>
+    <div class="srv-card visible reveal" data-cat="eyes" style="transition-delay:.2s">
+      <div class="srv-card-top">👁️</div>
+      <div class="srv-card-body">
+        <div class="srv-card-title" data-i18n="srv3-name">Permanentní oční linka</div>
+        <div class="srv-card-desc" data-i18n="srv3-desc">Jemná nebo výrazná linka horního víčka. Zdůraznění pohledu bez každodenního líčení.</div>
+        <div class="srv-card-price" data-i18n="srv3-price">od 3 500 Kč <small>/ zákrok</small></div>
+      </div>
+    </div>
+    <div class="srv-card visible reveal" data-cat="lips" style="transition-delay:.3s">
+      <div class="srv-card-top">💋</div>
+      <div class="srv-card-body">
+        <div class="srv-card-title" data-i18n="srv4-name">Kontura rtů</div>
+        <div class="srv-card-desc" data-i18n="srv4-desc">Definice a tvar rtů permanentní konturou. Optické zvětšení a vyrovnání asymetrie.</div>
+        <div class="srv-card-price" data-i18n="srv4-price">od 3 800 Kč <small>/ zákrok</small></div>
+      </div>
+    </div>
+    <div class="srv-card visible reveal" data-cat="lips" style="transition-delay:.4s">
+      <div class="srv-card-top">🌹</div>
+      <div class="srv-card-body">
+        <div class="srv-card-title" data-i18n="srv5-name">Aquarelle rty</div>
+        <div class="srv-card-desc" data-i18n="srv5-desc">Technika barevného gradientu pro přirozené, plné rty. Efekt lehkého líčení každý den.</div>
+        <div class="srv-card-price" data-i18n="srv5-price">od 5 000 Kč <small>/ zákrok</small></div>
+      </div>
+    </div>
+    <div class="srv-card visible reveal" data-cat="correction" style="transition-delay:.5s">
+      <div class="srv-card-top">🔄</div>
+      <div class="srv-card-body">
+        <div class="srv-card-title" data-i18n="srv6-name">Korekce & doplnění</div>
+        <div class="srv-card-desc" data-i18n="srv6-desc">Obnova vybledlého permanentního make-upu. Korekce tvaru nebo barvy po předchozím zákroku.</div>
+        <div class="srv-card-price" data-i18n="srv6-price">od 2 000 Kč <small>/ zákrok</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header reveal">
+    <div class="section-label" data-i18n="port-label">Výsledky</div>
+    <h2 class="section-title" data-i18n="port-title">Naše práce</h2>
+  </div>
+  <div class="portfolio-track">
+    <div class="portfolio-item" style="background:#e8d5cb">
+      <div class="portfolio-item-bg">👁️‍🗨️</div>
+      <div class="portfolio-item-overlay">
+        <div class="portfolio-item-title" data-i18n="port1">Prachová obočí</div>
+        <div class="portfolio-item-sub" data-i18n="port1-sub">Přirozený efekt</div>
+      </div>
+    </div>
+    <div class="portfolio-item" style="background:#dcc8c0">
+      <div class="portfolio-item-bg">💋</div>
+      <div class="portfolio-item-overlay">
+        <div class="portfolio-item-title" data-i18n="port2">Kontura rtů</div>
+        <div class="portfolio-item-sub" data-i18n="port2-sub">Aquarelle technika</div>
+      </div>
+    </div>
+    <div class="portfolio-item" style="background:#c8b8b0">
+      <div class="portfolio-item-bg">👁️</div>
+      <div class="portfolio-item-overlay">
+        <div class="portfolio-item-title" data-i18n="port3">Oční linka</div>
+        <div class="portfolio-item-sub" data-i18n="port3-sub">Jemná linka</div>
+      </div>
+    </div>
+    <div class="portfolio-item" style="background:#d4c4b8">
+      <div class="portfolio-item-bg">✏️</div>
+      <div class="portfolio-item-overlay">
+        <div class="portfolio-item-title" data-i18n="port4">Microblading</div>
+        <div class="portfolio-item-sub" data-i18n="port4-sub">Vláskování obočí</div>
+      </div>
+    </div>
+    <div class="portfolio-item" style="background:#e0cec4">
+      <div class="portfolio-item-bg">🌹</div>
+      <div class="portfolio-item-overlay">
+        <div class="portfolio-item-title" data-i18n="port5">Aquarelle rty</div>
+        <div class="portfolio-item-sub" data-i18n="port5-sub">Plné rty</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div class="reviews-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+    <div class="reviews-rating">5.0</div>
+    <div class="reviews-count" data-i18n="rev-count">26 recenzí na Google</div>
+    <br>
+    <div class="section-label" data-i18n="rev-label">Reference</div>
+    <h2 class="section-title" data-i18n="rev-title">Co říkají naše klientky</h2>
+  </div>
+  <div class="reviews-slider">
+    <div class="rev-card reveal" style="transition-delay:.1s">
+      <div class="rev-quote">"</div>
+      <div class="rev-text" data-i18n="rev1">Absolutně nadšená výsledkem prachových obočí! Vypadají přirozeně, jemně a krásně. Každé ráno se budím s pocitem, že nemusím nanášet make-up – obrovská úspora času.</div>
+      <div class="rev-author">— <span data-i18n="rev1-auth">Klientka, Google</span></div>
+      <div class="rev-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+    </div>
+    <div class="rev-card reveal" style="transition-delay:.2s">
+      <div class="rev-quote">"</div>
+      <div class="rev-text" data-i18n="rev2">Jana je skvělá, trpělivá a pečlivá. Dopracuje každý detail k dokonalosti. Nemohla jsem si vybrat lépe pro obočí a linku.</div>
+      <div class="rev-author">— <span data-i18n="rev2-auth">Klientka, Google</span></div>
+      <div class="rev-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+    </div>
+    <div class="rev-card reveal" style="transition-delay:.3s">
+      <div class="rev-quote">"</div>
+      <div class="rev-text" data-i18n="rev3">Jsem nadšená prachová obočím. Barva a tvar přesně takové, jak jsem si přála. Jana je velmi milá a ke každé přistupuje individuálně.</div>
+      <div class="rev-author">— <span data-i18n="rev3-auth">Klientka, Google</span></div>
+      <div class="rev-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <h2 data-i18n="cta-title">Připravena na změnu?</h2>
+  <p data-i18n="cta-sub">Objednejte se ještě dnes a získejte bezplatnou konzultaci</p>
+  <a href="tel:+420777871050" class="cta-btn" data-i18n="cta-btn">📞 Zavolat: +420 777 871 050</a>
+</div>
+
+<!-- CONTACT + MAP -->
+<section id="contact" style="padding:0">
+  <div class="contact-info">
+    <div class="section-label" data-i18n="contact-label">Kontakt</div>
+    <h2 class="section-title" data-i18n="contact-title">Najdete nás zde</h2>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label" data-i18n="lbl-address">Adresa</div>
+          <div class="contact-value">Šmeralova 15<br>170 00 Praha 7 – Holešovice</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label" data-i18n="lbl-phone">Telefon</div>
+          <div class="contact-value"><a href="tel:+420777871050">+420 777 871 050</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🚇</div>
+        <div>
+          <div class="contact-label" data-i18n="lbl-transport">Dostupnost</div>
+          <div class="contact-value" data-i18n="transport-val">Tram / Bus – zastávka Holešovice</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-hours">
+      <div class="contact-hours-title" data-i18n="hours-title">Otevírací doba</div>
+      <div class="hours-row today"><span data-i18n="mon">Pondělí</span><span>9:00 – 17:00</span></div>
+      <div class="hours-row"><span data-i18n="tue">Úterý</span><span>9:00 – 17:00</span></div>
+      <div class="hours-row"><span data-i18n="wed">Středa</span><span>9:00 – 17:00</span></div>
+      <div class="hours-row"><span data-i18n="thu">Čtvrtek</span><span>9:00 – 17:00</span></div>
+      <div class="hours-row"><span data-i18n="fri">Pátek</span><span>9:00 – 17:00</span></div>
+      <div class="hours-row"><span data-i18n="sat">Sobota</span><span data-i18n="closed">Zavřeno</span></div>
+      <div class="hours-row"><span data-i18n="sun">Neděle</span><span data-i18n="closed2">Zavřeno</span></div>
+    </div>
+  </div>
+  <div class="map-container">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2559.3!2d14.4217885!3d50.1017072!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470937d7635bc23b%3A0x592b2143a062b775!2sBeauty%20by%20Jana!5e0!3m2!1scs!2scz!4v1"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Beauty by Jana – mapa">
+    </iframe>
+    <div class="map-overlay"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Beauty by Jana</div>
+  <div class="footer-copy" data-i18n="footer-copy">© 2025 Beauty by Jana · Praha 7</div>
+  <div class="footer-social">
+    <a href="#" title="Facebook">f</a>
+    <a href="#" title="Instagram">◎</a>
+  </div>
+</footer>
+
+<script>
+// ─── TRANSLATIONS ───────────────────────────────────────────────
+const i18n = {
+  cs: {
+    "loader-sub":"Permanentní make-up · Praha 7",
+    "nav-about":"O nás","nav-adv":"Výhody","nav-srv":"Služby","nav-rev":"Recenze","nav-contact":"Kontakt",
+    "hero-eyebrow":"Permanentní make-up · Praha 7 Holešovice",
+    "hero-w1":"Krása,","hero-w2":"která zůstává","hero-w3":"každý den",
+    "hero-sub":"Profesionální permanentní make-up obočí, linek a rtů v srdci Prahy 7",
+    "hero-cta":"Zobrazit služby ↓","scroll":"Scroll","badge":"Google",
+    "stat-reviews":"Recenzí","stat-rating":"Hodnocení","stat-loc":"Holešovice",
+    "about-label":"O salonu","about-title":"Váš osobní salon krásy",
+    "about-body":"Jana je certifikovaná specialistka na permanentní make-up sídlící v Praze 7 – Holešovicích. Specializuje se na prachová obočí, oční linky a kontury rtů. Každý klient odchází s přirozeným, individuálním výsledkem a pocitem absolutní spokojenosti.",
+    "about-body2":"Salon se nachází na adrese Šmeralova 15, v klidné části Holešovic, snadno dostupný MHD. Jana vás uvítá v příjemném, čistém a profesionálním prostředí.",
+    "about-btn":"Objednat se →",
+    "adv-label":"Proč Beauty by Jana","adv-title":"Naše výhody",
+    "adv1-title":"Prémiová kvalita","adv1-text":"Používáme pouze certifikované pigmenty a profesionální vybavení. Výsledky jsou trvanlivé a bezpečné.",
+    "adv2-title":"Individuální přístup","adv2-text":"Každý tvar obočí je navržen speciálně pro váš obličej. Žádné šablony – jen váš osobní styl.",
+    "adv3-title":"Přirozený výsledek","adv3-text":"Technika prachových obočí vytváří jemný, přirozený efekt, který vypadá jako váš vlastní make-up.",
+    "adv4-title":"Bezpečnost & hygiena","adv4-text":"Sterilní prostředí, jednorázové pomůcky a přísné hygienické normy jsou naší absolutní prioritou.",
+    "adv5-title":"Ušetříte čas","adv5-text":"Každé ráno ušetříte 20–30 minut líčení. Probuďte se krásná bez jediného tahu štětcem.",
+    "adv6-title":"Konzultace zdarma","adv6-text":"Před každým zákrokem provedeme bezplatnou konzultaci, kde společně navrhujeme tvar a barvu.",
+    "srv-label":"Nabídka","srv-title":"Naše služby",
+    "srv-all":"Vše","srv-eyebrows":"Obočí","srv-eyes":"Oči","srv-lips":"Rty","srv-correction":"Korekce",
+    "popular":"Oblíbené",
+    "srv1-name":"Prachová obočí","srv1-desc":"Jemný prachový efekt pro přirozený, definovaný tvar obočí. Výsledek vydrží 1–3 roky.","srv1-price":"od 4 500 Kč <small>/ zákrok</small>",
+    "srv2-name":"Obočí – Microblading","srv2-desc":"Technologie vlásků pro maximálně přirozený vzhled. Ideální pro řídké obočí.","srv2-price":"od 4 000 Kč <small>/ zákrok</small>",
+    "srv3-name":"Permanentní oční linka","srv3-desc":"Jemná nebo výrazná linka horního víčka. Zdůraznění pohledu bez každodenního líčení.","srv3-price":"od 3 500 Kč <small>/ zákrok</small>",
+    "srv4-name":"Kontura rtů","srv4-desc":"Definice a tvar rtů permanentní konturou. Optické zvětšení a vyrovnání asymetrie.","srv4-price":"od 3 800 Kč <small>/ zákrok</small>",
+    "srv5-name":"Aquarelle rty","srv5-desc":"Technika barevného gradientu pro přirozené, plné rty. Efekt lehkého líčení každý den.","srv5-price":"od 5 000 Kč <small>/ zákrok</small>",
+    "srv6-name":"Korekce & doplnění","srv6-desc":"Obnova vybledlého permanentního make-upu. Korekce tvaru nebo barvy po předchozím zákroku.","srv6-price":"od 2 000 Kč <small>/ zákrok</small>",
+    "port-label":"Výsledky","port-title":"Naše práce",
+    "port1":"Prachová obočí","port1-sub":"Přirozený efekt","port2":"Kontura rtů","port2-sub":"Aquarelle technika",
+    "port3":"Oční linka","port3-sub":"Jemná linka","port4":"Microblading","port4-sub":"Vláskování obočí","port5":"Aquarelle rty","port5-sub":"Plné rty",
+    "rev-count":"26 recenzí na Google","rev-label":"Reference","rev-title":"Co říkají naše klientky",
+    "rev1":"Absolutně nadšená výsledkem prachových obočí! Vypadají přirozeně, jemně a krásně. Každé ráno se budím s pocitem, že nemusím nanášet make-up – obrovská úspora času.",
+    "rev1-auth":"Klientka, Google",
+    "rev2":"Jana je skvělá, trpělivá a pečlivá. Dopracuje každý detail k dokonalosti. Nemohla jsem si vybrat lépe pro obočí a linku.",
+    "rev2-auth":"Klientka, Google",
+    "rev3":"Jsem nadšená prachová obočím. Barva a tvar přesně takové, jak jsem si přála. Jana je velmi milá a ke každé přistupuje individuálně.",
+    "rev3-auth":"Klientka, Google",
+    "cta-title":"Připravena na změnu?","cta-sub":"Objednejte se ještě dnes a získejte bezplatnou konzultaci","cta-btn":"📞 Zavolat: +420 777 871 050",
+    "contact-label":"Kontakt","contact-title":"Najdete nás zde",
+    "lbl-address":"Adresa","lbl-phone":"Telefon","lbl-transport":"Dostupnost",
+    "transport-val":"Tram / Bus – zastávka Holešovice",
+    "hours-title":"Otevírací doba",
+    "mon":"Pondělí","tue":"Úterý","wed":"Středa","thu":"Čtvrtek","fri":"Pátek","sat":"Sobota","sun":"Neděle","closed":"Zavřeno","closed2":"Zavřeno",
+    "footer-copy":"© 2025 Beauty by Jana · Praha 7"
+  },
+  en: {
+    "loader-sub":"Permanent Make-up · Praha 7",
+    "nav-about":"About","nav-adv":"Why Us","nav-srv":"Services","nav-rev":"Reviews","nav-contact":"Contact",
+    "hero-eyebrow":"Permanent Make-up · Praha 7 Holešovice",
+    "hero-w1":"Beauty,","hero-w2":"that stays","hero-w3":"every day",
+    "hero-sub":"Professional permanent make-up for eyebrows, eyeliner and lips in the heart of Praha 7",
+    "hero-cta":"View Services ↓","scroll":"Scroll","badge":"Google",
+    "stat-reviews":"Reviews","stat-rating":"Rating","stat-loc":"Holešovice",
+    "about-label":"About the Studio","about-title":"Your personal beauty studio",
+    "about-body":"Jana is a certified permanent make-up specialist based in Praha 7 – Holešovice. She specialises in powder eyebrows, eyeliner and lip contour. Every client leaves with a natural, tailored result and feeling of complete satisfaction.",
+    "about-body2":"The studio is located at Šmeralova 15, in a quiet part of Holešovice, easily accessible by public transport. Jana will welcome you in a pleasant, clean and professional environment.",
+    "about-btn":"Book Now →",
+    "adv-label":"Why Beauty by Jana","adv-title":"Our advantages",
+    "adv1-title":"Premium quality","adv1-text":"We use only certified pigments and professional equipment. Results are durable and safe.",
+    "adv2-title":"Individual approach","adv2-text":"Every eyebrow shape is designed specifically for your face. No templates – just your personal style.",
+    "adv3-title":"Natural results","adv3-text":"The powder brow technique creates a soft, natural effect that looks like your own everyday make-up.",
+    "adv4-title":"Safety & hygiene","adv4-text":"Sterile environment, single-use supplies and strict hygiene standards are our absolute priority.",
+    "adv5-title":"Save time","adv5-text":"Save 20–30 minutes every morning. Wake up beautiful without a single stroke of a brush.",
+    "adv6-title":"Free consultation","adv6-text":"Before every procedure we perform a free consultation to design your shape and colour together.",
+    "srv-label":"Services","srv-title":"Our services",
+    "srv-all":"All","srv-eyebrows":"Eyebrows","srv-eyes":"Eyes","srv-lips":"Lips","srv-correction":"Touch-up",
+    "popular":"Popular",
+    "srv1-name":"Powder Eyebrows","srv1-desc":"Soft powder effect for a natural, defined brow shape. Results last 1–3 years.","srv1-price":"from 4 500 CZK <small>/ session</small>",
+    "srv2-name":"Microblading","srv2-desc":"Hair-stroke technique for an ultra-natural look. Ideal for sparse eyebrows.","srv2-price":"from 4 000 CZK <small>/ session</small>",
+    "srv3-name":"Permanent Eyeliner","srv3-desc":"Subtle or bold upper eyeliner. Define your gaze without daily make-up.","srv3-price":"from 3 500 CZK <small>/ session</small>",
+    "srv4-name":"Lip Contour","srv4-desc":"Define and shape your lips with permanent contour. Visually fuller and more symmetrical.","srv4-price":"from 3 800 CZK <small>/ session</small>",
+    "srv5-name":"Aquarelle Lips","srv5-desc":"Colour gradient technique for naturally full lips. The effect of light make-up every day.","srv5-price":"from 5 000 CZK <small>/ session</small>",
+    "srv6-name":"Touch-up & Correction","srv6-desc":"Refresh faded permanent make-up. Correct shape or colour from a previous procedure.","srv6-price":"from 2 000 CZK <small>/ session</small>",
+    "port-label":"Portfolio","port-title":"Our work",
+    "port1":"Powder Eyebrows","port1-sub":"Natural effect","port2":"Lip Contour","port2-sub":"Aquarelle technique",
+    "port3":"Eyeliner","port3-sub":"Subtle liner","port4":"Microblading","port4-sub":"Hair strokes","port5":"Aquarelle Lips","port5-sub":"Full lips",
+    "rev-count":"26 reviews on Google","rev-label":"Testimonials","rev-title":"What our clients say",
+    "rev1":"Absolutely thrilled with my powder eyebrows! They look natural, soft and beautiful. Every morning I wake up feeling I don't need make-up anymore – a huge time saver.",
+    "rev1-auth":"Client, Google",
+    "rev2":"Jana is wonderful, patient and meticulous. She brings every detail to perfection. Couldn't have chosen better for my eyebrows and liner.",
+    "rev2-auth":"Client, Google",
+    "rev3":"I'm so happy with my powder eyebrows. The colour and shape are exactly what I imagined. Jana is very kind and approaches everyone individually.",
+    "rev3-auth":"Client, Google",
+    "cta-title":"Ready for a change?","cta-sub":"Book today and receive a free consultation","cta-btn":"📞 Call: +420 777 871 050",
+    "contact-label":"Contact","contact-title":"Find us here",
+    "lbl-address":"Address","lbl-phone":"Phone","lbl-transport":"Getting here",
+    "transport-val":"Tram / Bus – Holešovice stop",
+    "hours-title":"Opening hours",
+    "mon":"Monday","tue":"Tuesday","wed":"Wednesday","thu":"Thursday","fri":"Friday","sat":"Saturday","sun":"Sunday","closed":"Closed","closed2":"Closed",
+    "footer-copy":"© 2025 Beauty by Jana · Praha 7"
+  },
+  de: {
+    "loader-sub":"Permanent Make-up · Praha 7",
+    "nav-about":"Über uns","nav-adv":"Vorteile","nav-srv":"Leistungen","nav-rev":"Bewertungen","nav-contact":"Kontakt",
+    "hero-eyebrow":"Permanent Make-up · Praha 7 Holešovice",
+    "hero-w1":"Schönheit,","hero-w2":"die bleibt","hero-w3":"jeden Tag",
+    "hero-sub":"Professionelles Permanent Make-up für Brauen, Eyeliner und Lippen im Herzen von Praha 7",
+    "hero-cta":"Leistungen entdecken ↓","scroll":"Scrollen","badge":"Google",
+    "stat-reviews":"Bewertungen","stat-rating":"Bewertung","stat-loc":"Holešovice",
+    "about-label":"Über das Studio","about-title":"Ihr persönliches Beauty-Studio",
+    "about-body":"Jana ist eine zertifizierte Permanent Make-up-Spezialistin in Praha 7 – Holešovice. Sie ist spezialisiert auf Puderbrauen, Eyeliner und Lippenkontur. Jeder Kunde verlässt das Studio mit einem natürlichen, individuellen Ergebnis.",
+    "about-body2":"Das Studio befindet sich in der Šmeralova 15, in einem ruhigen Teil von Holešovice, gut mit öffentlichen Verkehrsmitteln erreichbar.",
+    "about-btn":"Termin buchen →",
+    "adv-label":"Warum Beauty by Jana","adv-title":"Unsere Vorteile",
+    "adv1-title":"Premiumqualität","adv1-text":"Wir verwenden ausschließlich zertifizierte Pigmente und professionelle Geräte. Ergebnisse sind dauerhaft und sicher.",
+    "adv2-title":"Individueller Ansatz","adv2-text":"Jede Brauenform wird speziell für Ihr Gesicht entworfen. Keine Schablonen – nur Ihr persönlicher Stil.",
+    "adv3-title":"Natürliche Ergebnisse","adv3-text":"Die Puderbrauen-Technik erzeugt einen weichen, natürlichen Effekt, der wie Ihr eigenes Make-up aussieht.",
+    "adv4-title":"Sicherheit & Hygiene","adv4-text":"Sterile Umgebung, Einwegartikel und strenge Hygienestandards sind unsere absolute Priorität.",
+    "adv5-title":"Zeit sparen","adv5-text":"Sparen Sie jeden Morgen 20–30 Minuten beim Schminken. Wachen Sie schön auf, ohne einen Pinselstrich.",
+    "adv6-title":"Kostenlose Beratung","adv6-text":"Vor jedem Eingriff führen wir eine kostenlose Beratung durch, um Form und Farbe gemeinsam zu gestalten.",
+    "srv-label":"Angebot","srv-title":"Unsere Leistungen",
+    "srv-all":"Alle","srv-eyebrows":"Brauen","srv-eyes":"Augen","srv-lips":"Lippen","srv-correction":"Nachbesserung",
+    "popular":"Beliebt",
+    "srv1-name":"Puderbrauen","srv1-desc":"Weicher Pudereffekt für natürliche, definierte Brauen. Ergebnis hält 1–3 Jahre.","srv1-price":"ab 4.500 CZK <small>/ Eingriff</small>",
+    "srv2-name":"Microblading","srv2-desc":"Haarstichelstechnik für einen ultanatürlichen Look. Ideal für dünne Brauen.","srv2-price":"ab 4.000 CZK <small>/ Eingriff</small>",
+    "srv3-name":"Permanenter Eyeliner","srv3-desc":"Feiner oder markanter Oberlid-Liner. Betonen Sie Ihren Blick ohne tägliches Schminken.","srv3-price":"ab 3.500 CZK <small>/ Eingriff</small>",
+    "srv4-name":"Lippenkontur","srv4-desc":"Definition und Form mit permanenter Kontur. Optisch voller und symmetrischer.","srv4-price":"ab 3.800 CZK <small>/ Eingriff</small>",
+    "srv5-name":"Aquarelle Lippen","srv5-desc":"Farbverlauf-Technik für natürlich volle Lippen. Leichtes Make-up-Gefühl jeden Tag.","srv5-price":"ab 5.000 CZK <small>/ Eingriff</small>",
+    "srv6-name":"Nachbesserung","srv6-desc":"Auffrischen von verblasstem Permanent Make-up. Korrektur von Form oder Farbe.","srv6-price":"ab 2.000 CZK <small>/ Eingriff</small>",
+    "port-label":"Portfolio","port-title":"Unsere Arbeiten",
+    "port1":"Puderbrauen","port1-sub":"Natürlicher Effekt","port2":"Lippenkontur","port2-sub":"Aquarelle-Technik",
+    "port3":"Eyeliner","port3-sub":"Feiner Liner","port4":"Microblading","port4-sub":"Haarstriche","port5":"Aquarelle Lippen","port5-sub":"Volle Lippen",
+    "rev-count":"26 Bewertungen auf Google","rev-label":"Kundenstimmen","rev-title":"Was unsere Kundinnen sagen",
+    "rev1":"Absolut begeistert von meinen Puderbrauen! Sie sehen natürlich, weich und wunderschön aus. Ich spare jeden Morgen so viel Zeit.",
+    "rev1-auth":"Kundin, Google",
+    "rev2":"Jana ist wunderbar, geduldig und akribisch. Jedes Detail wird zur Perfektion gebracht. Bessere Wahl hätte ich nicht treffen können.",
+    "rev2-auth":"Kundin, Google",
+    "rev3":"Ich bin so glücklich mit meinen Puderbrauen. Farbe und Form genau wie gewünscht. Jana ist sehr nett und geht auf jeden individuell ein.",
+    "rev3-auth":"Kundin, Google",
+    "cta-title":"Bereit für eine Veränderung?","cta-sub":"Buchen Sie heute und erhalten Sie eine kostenlose Beratung","cta-btn":"📞 Anrufen: +420 777 871 050",
+    "contact-label":"Kontakt","contact-title":"Hier finden Sie uns",
+    "lbl-address":"Adresse","lbl-phone":"Telefon","lbl-transport":"Anfahrt",
+    "transport-val":"Tram / Bus – Haltestelle Holešovice",
+    "hours-title":"Öffnungszeiten",
+    "mon":"Montag","tue":"Dienstag","wed":"Mittwoch","thu":"Donnerstag","fri":"Freitag","sat":"Samstag","sun":"Sonntag","closed":"Geschlossen","closed2":"Geschlossen",
+    "footer-copy":"© 2025 Beauty by Jana · Praha 7"
+  },
+  ru: {
+    "loader-sub":"Перманентный макияж · Прага 7",
+    "nav-about":"О нас","nav-adv":"Преимущества","nav-srv":"Услуги","nav-rev":"Отзывы","nav-contact":"Контакт",
+    "hero-eyebrow":"Перманентный макияж · Прага 7 Голешовице",
+    "hero-w1":"Красота,","hero-w2":"которая остаётся","hero-w3":"каждый день",
+    "hero-sub":"Профессиональный перманентный макияж бровей, стрелок и губ в сердце Праги 7",
+    "hero-cta":"Смотреть услуги ↓","scroll":"Прокрутить","badge":"Google",
+    "stat-reviews":"Отзывов","stat-rating":"Рейтинг","stat-loc":"Голешовице",
+    "about-label":"О салоне","about-title":"Ваш личный салон красоты",
+    "about-body":"Яна — сертифицированный специалист по перманентному макияжу в Праге 7, Голешовице. Специализируется на пудровых бровях, стрелках и контуре губ. Каждый клиент уходит с естественным, индивидуальным результатом.",
+    "about-body2":"Салон находится по адресу Шмераловa 15, в тихом районе Голешовице, с удобным транспортным сообщением.",
+    "about-btn":"Записаться →",
+    "adv-label":"Почему Beauty by Jana","adv-title":"Наши преимущества",
+    "adv1-title":"Премиум качество","adv1-text":"Используем только сертифицированные пигменты и профессиональное оборудование. Результаты долговечны и безопасны.",
+    "adv2-title":"Индивидуальный подход","adv2-text":"Каждая форма бровей разрабатывается специально под ваше лицо. Никаких шаблонов – только ваш стиль.",
+    "adv3-title":"Естественный результат","adv3-text":"Техника пудровых бровей создаёт нежный, натуральный эффект, похожий на ваш собственный макияж.",
+    "adv4-title":"Безопасность и гигиена","adv4-text":"Стерильная среда, одноразовые инструменты и строгие стандарты гигиены — наш абсолютный приоритет.",
+    "adv5-title":"Экономия времени","adv5-text":"Каждое утро вы будете экономить 20–30 минут. Просыпайтесь красивой без единого взмаха кистью.",
+    "adv6-title":"Бесплатная консультация","adv6-text":"Перед каждой процедурой мы проводим бесплатную консультацию, где вместе разрабатываем форму и цвет.",
+    "srv-label":"Предложение","srv-title":"Наши услуги",
+    "srv-all":"Все","srv-eyebrows":"Брови","srv-eyes":"Глаза","srv-lips":"Губы","srv-correction":"Коррекция",
+    "popular":"Популярно",
+    "srv1-name":"Пудровые брови","srv1-desc":"Нежный пудровый эффект для естественной, чёткой формы бровей. Результат держится 1–3 года.","srv1-price":"от 4 500 CZK <small>/ процедура</small>",
+    "srv2-name":"Микроблейдинг","srv2-desc":"Техника волосков для максимально естественного вида. Идеально для редких бровей.","srv2-price":"от 4 000 CZK <small>/ процедура</small>",
+    "srv3-name":"Постоянная стрелка","srv3-desc":"Тонкая или выразительная стрелка верхнего века. Выразительный взгляд без ежедневного макияжа.","srv3-price":"от 3 500 CZK <small>/ процедура</small>",
+    "srv4-name":"Контур губ","srv4-desc":"Чёткий контур и форма губ перманентным методом. Визуально больше и симметричнее.","srv4-price":"от 3 800 CZK <small>/ процедура</small>",
+    "srv5-name":"Акварельные губы","srv5-desc":"Техника цветового градиента для естественных, полных губ. Лёгкий макияж-эффект каждый день.","srv5-price":"от 5 000 CZK <small>/ процедура</small>",
+    "srv6-name":"Коррекция и обновление","srv6-desc":"Восстановление выцветшего перманентного макияжа. Коррекция формы или цвета после предыдущей процедуры.","srv6-price":"от 2 000 CZK <small>/ процедура</small>",
+    "port-label":"Портфолио","port-title":"Наши работы",
+    "port1":"Пудровые брови","port1-sub":"Естественный эффект","port2":"Контур губ","port2-sub":"Акварель-техника",
+    "port3":"Стрелка","port3-sub":"Тонкая линия","port4":"Микроблейдинг","port4-sub":"Волосковая техника","port5":"Акварельные губы","port5-sub":"Полные губы",
+    "rev-count":"26 отзывов в Google","rev-label":"Отзывы","rev-title":"Что говорят наши клиентки",
+    "rev1":"Абсолютно в восторге от результата пудровых бровей! Выглядят естественно, нежно и красиво. Каждое утро просыпаюсь без необходимости наносить макияж.",
+    "rev1-auth":"Клиентка, Google",
+    "rev2":"Яна великолепна, терпелива и внимательна. Доводит каждую деталь до совершенства. Лучшего выбора для бровей и стрелок не найти.",
+    "rev2-auth":"Клиентка, Google",
+    "rev3":"Очень довольна пудровыми бровями. Цвет и форма именно такие, как я хотела. Яна очень приятная и подходит к каждой индивидуально.",
+    "rev3-auth":"Клиентка, Google",
+    "cta-title":"Готовы к переменам?","cta-sub":"Запишитесь сегодня и получите бесплатную консультацию","cta-btn":"📞 Позвонить: +420 777 871 050",
+    "contact-label":"Контакт","contact-title":"Найдите нас здесь",
+    "lbl-address":"Адрес","lbl-phone":"Телефон","lbl-transport":"Как добраться",
+    "transport-val":"Трамвай / Автобус – остановка Голешовице",
+    "hours-title":"Часы работы",
+    "mon":"Понедельник","tue":"Вторник","wed":"Среда","thu":"Четверг","fri":"Пятница","sat":"Суббота","sun":"Воскресенье","closed":"Закрыто","closed2":"Закрыто",
+    "footer-copy":"© 2025 Beauty by Jana · Прага 7"
+  }
+};
+
+let currentLang = 'cs';
+function setLang(lang) {
+  currentLang = lang;
+  const t = i18n[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll(`.lang-btn`).forEach(b => {
+    const txt = b.textContent.trim().toLowerCase();
+    if (txt === lang) b.classList.add('active');
+  });
+  document.documentElement.lang = lang;
+}
+
+// ─── LOADER ─────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  }, 2200);
+});
+
+// ─── CURSOR ─────────────────────────────────────────────────────
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+function animateCursor() {
+  cur.style.left = mx+'px'; cur.style.top = my+'px';
+  rx += (mx-rx)*.12; ry += (my-ry)*.12;
+  ring.style.left = rx+'px'; ring.style.top = ry+'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+document.querySelectorAll('a,button,.adv-card,.srv-card,.portfolio-item').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.style.transform='translate(-50%,-50%) scale(2)'; ring.style.width='60px'; ring.style.height='60px'; });
+  el.addEventListener('mouseleave', () => { cur.style.transform='translate(-50%,-50%) scale(1)'; ring.style.width='36px'; ring.style.height='36px'; });
+});
+
+// ─── NAVBAR SCROLL ───────────────────────────────────────────────
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ─── PARTICLES ──────────────────────────────────────────────────
+const pc = document.getElementById('particles');
+for(let i=0;i<18;i++){
+  const p = document.createElement('div');
+  p.className='particle';
+  const size = Math.random()*6+2;
+  p.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${6+Math.random()*8}s;--del:${Math.random()*6}s`;
+  pc.appendChild(p);
+}
+
+// ─── MOBILE MENU ─────────────────────────────────────────────────
+let menuOpen = false;
+function toggleMenu() {
+  menuOpen = !menuOpen;
+  const m = document.getElementById('mobileMenu');
+  m.style.display = menuOpen ? 'flex' : 'none';
+  setTimeout(() => m.classList.toggle('open', menuOpen), 10);
+}
+document.querySelectorAll('.mobile-menu a').forEach(a => {
+  a.addEventListener('click', () => { menuOpen=false; document.getElementById('mobileMenu').style.display='none'; document.getElementById('mobileMenu').classList.remove('open'); });
+});
+
+// ─── SERVICES FILTER ─────────────────────────────────────────────
+function filterServices(cat) {
+  document.querySelectorAll('.srv-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.srv-card').forEach(c => {
+    if(cat==='all' || c.dataset.cat===cat) c.classList.add('visible');
+    else c.classList.remove('visible');
+  });
+}
+
+// ─── SCROLL REVEAL ───────────────────────────────────────────────
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
+}, { threshold: .12 });
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => io.observe(el));
+
+// ─── NAV SMOOTH CLOSE ────────────────────────────────────────────
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', e => {
+  const t = document.querySelector(a.getAttribute('href'));
+  if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+}));
+</script>
+</body>
+</html>
